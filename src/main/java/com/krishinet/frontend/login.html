@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KrishiNet secure login">
+  <title>KrishiNet | Login</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #f5f7f5; font-family: Arial, "Segoe UI", sans-serif; color: #1e2a25; }
+    .auth-page { width: 100%; padding: 20px; }
+    .auth-card { width: min(100%, 430px); margin: auto; padding: 35px; background: #fff; border: 1px solid #dfe7e2; border-radius: 16px; box-shadow: 0 10px 35px rgba(20, 45, 34, 0.08); }
+    .brand { display: flex; align-items: center; gap: 11px; margin-bottom: 30px; }
+    .brand-mark { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 10px; background: #176b4d; color: #fff; font-size: 20px; font-weight: 800; }
+    .brand strong { display: block; font-size: 18px; }
+    .brand small { color: #718078; font-size: 10px; }
+    .auth-heading span { color: #176b4d; font-size: 10px; font-weight: 700; letter-spacing: 1.2px; }
+    .auth-heading h1 { margin: 6px 0 8px; font-size: 27px; }
+    .auth-heading p { color: #718078; font-size: 13px; margin-bottom: 24px; }
+    #loginForm { display: grid; gap: 16px; }
+    .field { display: grid; gap: 7px; }
+    .field label { color: #536058; font-size: 12px; font-weight: 700; }
+    .field input { width: 100%; height: 44px; padding: 0 13px; border: 1px solid #dfe7e2; border-radius: 8px; outline: none; font-size: 13px; }
+    .field input:focus { border-color: #176b4d; box-shadow: 0 0 0 3px rgba(23, 107, 77, 0.1); }
+    .btn { width: 100%; min-height: 44px; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; }
+    .btn-primary { border: 1px solid #176b4d; background: #176b4d; color: #fff; }
+    .btn-primary:hover { background: #0f5139; }
+    .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; }
+    .auth-message { min-height: 20px; text-align: center; font-size: 12px; }
+    .auth-message.success { color: #176b4d; }
+    .auth-message.error { color: #c0392b; }
+    .auth-footer { margin-top: 22px; padding-top: 20px; border-top: 1px solid #edf0ed; text-align: center; color: #718078; font-size: 12px; }
+    .auth-footer a { color: #176b4d; font-weight: 700; text-decoration: none; }
+    .auth-footer a:hover { text-decoration: underline; }
+    @media (max-width: 500px) {
+      .auth-page { padding: 13px; }
+      .auth-card { padding: 25px 20px; }
+      .auth-heading h1 { font-size: 23px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="auth-page">
+    <section class="auth-card">
+      <div class="brand">
+        <div class="brand-mark">K</div>
+        <div>
+          <strong>KrishiNet</strong>
+          <small>Agriculture Management Platform</small>
+        </div>
+      </div>
+
+      <div class="auth-heading">
+        <span>WELCOME BACK</span>
+        <h1>Sign in to KrishiNet</h1>
+        <p>Access your farmer or consumer account.</p>
+      </div>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input id="email" type="email" placeholder="farmer@test.com" autocomplete="email" required>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+        </div>
+
+        <button id="loginBtn" class="btn btn-primary" type="submit">Sign In</button>
+        <p id="message" class="auth-message"></p>
+      </form>
+
+      <p class="auth-footer">
+        Don't have an account? <a href="register.html">Create account</a>
+      </p>
+    </section>
+  </main>
+
+  <script>
+    const API_URL = "http://localhost:8085/api/auth/login";
+    const form = document.getElementById("loginForm");
+    const button = document.getElementById("loginBtn");
+    const message = document.getElementById("message");
+
+    function clearLegacyTokens() {
+      ["token", "user", "farmer", "farmer_token", "consumer_token", "farmer_user", "consumer_user"]
+        .forEach((key) => localStorage.removeItem(key));
+    }
+
+    form.addEventListener("submit", async function (event) {
+      event.preventDefault();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      message.textContent = "";
+      message.className = "auth-message";
+      button.disabled = true;
+      button.textContent = "Signing in...";
+
+      try {
+        const response = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({ email, password })
+        });
+
+        const text = await response.text();
+        let data = {};
+        try { data = text ? JSON.parse(text) : {}; } catch {}
+
+        if (!response.ok) {
+          throw new Error(data.message || data.error || "Invalid email or password");
+        }
+
+        const token = data.token || data.jwtToken;
+        if (!token) {
+          throw new Error("JWT token was not returned by server.");
+        }
+
+        const role = String(data.role || "").trim().toUpperCase();
+        if (role !== "FARMER" && role !== "CONSUMER") {
+          message.textContent = "Invalid user role received from server.";
+          message.className = "auth-message error";
+          return;
+        }
+
+        clearLegacyTokens();
+        const rolePrefix = role === "FARMER" ? "farmer" : "consumer";
+        sessionStorage.setItem(`${rolePrefix}_token`, token);
+        sessionStorage.setItem(`${rolePrefix}_user`, JSON.stringify({ email: data.email, role }));
+
+        message.textContent = "Login successful!";
+        message.className = "auth-message success";
+
+        setTimeout(() => {
+          window.location.href = role === "FARMER" ? "farmer-dashboard.html" : "consumer-dashboard.html";
+        }, 500);
+      } catch (error) {
+        console.error("Login error:", error);
+        message.textContent = error.message === "Failed to fetch" ? "Cannot connect to KrishiNet server." : error.message;
+        message.className = "auth-message error";
+      } finally {
+        button.disabled = false;
+        button.textContent = "Sign In";
+      }
+    });
+  </script>
+</body>
+</html>

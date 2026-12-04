@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KrishiNet Farmer Dashboard">
+  <title>KrishiNet | Farmer Dashboard</title>
+  <link rel="stylesheet" href="./dashboard.css">
+  <link rel="stylesheet" href="./farmer-dashboard.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">K</div>
+      <div class="brand-text"><strong>KrishiNet</strong><span data-i18n="brand_tagline">Agriculture Management Platform</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-link active"><span class="nav-icon">⌂</span><span data-i18n="nav_dashboard">Dashboard</span></a>
+      <a href="#inventory" class="nav-link"><span class="nav-icon">🏠</span><span data-i18n="nav_inventory">My Inventory</span></a>
+      <a href="#orders" class="nav-link"><span class="nav-icon">📦</span><span data-i18n="nav_orders_farmer">Customer Orders</span></a>
+    </nav>
+    <div class="sidebar-bottom">
+      <button class="nav-link logout-btn" id="logoutBtn" type="button"><span class="nav-icon">↪</span><span data-i18n="nav_logout">Logout</span></button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu">☰</button>
+      <div class="page-heading"><span class="eyebrow" data-i18n="farmer_portal">FARMER PORTAL</span><h1 data-i18n="welcome_farmer">Welcome, Farmer</h1></div>
+      <div class="topbar-actions">
+        <button type="button" class="user-menu clickable-profile" id="openProfileBtn" title="View & Edit Profile">
+          <div class="avatar" id="farmerAvatar">F</div>
+          <div class="user-info"><strong id="farmerName">Farmer</strong><span data-i18n="edit_profile">Edit Profile</span></div>
+        </button>
+      </div>
+    </header>
+
+    <div id="profileIncompleteBanner" class="profile-warning-banner" style="display:none;">
+      <span data-i18n="profile_incomplete_banner">Complete your profile address details to add products.</span>
+      <button type="button" class="primary-btn banner-complete-btn" id="bannerCompleteProfileBtn" data-i18n="complete_profile_btn">Complete Profile</button>
+    </div>
+
+    <section class="welcome-card">
+      <div class="welcome-copy">
+        <span class="welcome-label" data-i18n="todays_overview">TODAY'S OVERVIEW</span>
+        <h2 data-i18n="farmer_hero_title">Manage your farm with confidence.</h2>
+        <p data-i18n="farmer_hero_desc">Manage your products, stock, prices and inventory from one place.</p>
+        <a href="#inventory" class="primary-btn" data-i18n="manage_inventory_btn">Manage Inventory →</a>
+      </div>
+      <div class="welcome-art" aria-hidden="true"><div class="sun"></div><div class="field field-one"></div><div class="field field-two"></div><div class="plant">♧</div></div>
+    </section>
+
+    <section class="metrics" aria-label="Farm statistics">
+      <article class="metric-card"><div class="metric-icon inventory-icon">▣</div><div><span data-i18n="total_inventory">Total Inventory</span><strong id="inventoryCount">0</strong><small data-i18n="active_listings">Active listings</small></div></article>
+      <article class="metric-card"><div class="metric-icon order-icon">⏳</div><div><span data-i18n="pending_orders_label">Customer Pending Orders</span><strong id="farmerPendingOrderCount">0</strong><small data-i18n="awaiting_confirmation">Awaiting confirmation</small></div></article>
+      <article class="metric-card"><div class="metric-icon sales-icon">₹</div><div><span data-i18n="total_earnings_label">Total Earnings</span><strong id="farmerTotalEarnings">₹0</strong><small data-i18n="earned_revenue">From confirmed orders</small></div></article>
+      <article class="metric-card"><div class="metric-icon rating-icon">⚖</div><div><span data-i18n="total_produce_sold">Total Produce Sold</span><strong id="farmerTotalSold">0 Kg</strong><small data-i18n="quantity_sold_note">Sold quantity</small></div></article>
+    </section>
+
+    <section class="panel inventory-panel" id="inventory">
+      <div class="panel-header">
+        <div><span class="section-label" data-i18n="product_management">PRODUCT MANAGEMENT</span><h2 data-i18n="my_inventory">My Inventory</h2></div>
+        <div class="inventory-toolbar">
+          <select id="farmerCategoryFilter" class="lang-select" aria-label="Filter by category"><option value="" data-i18n="all_categories">All Categories</option></select>
+          <button class="secondary-btn" id="addProductBtn" type="button" data-i18n="add_product_btn">+ Add Product</button>
+        </div>
+      </div>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead><tr><th data-i18n="th_product">Product</th><th data-i18n="th_category">Category</th><th data-i18n="th_quantity">Quantity</th><th data-i18n="th_price">Price / Kg</th><th data-i18n="th_quality">Quality</th><th data-i18n="th_status">Status</th><th data-i18n="th_action">Action</th></tr></thead>
+          <tbody id="inventoryTable"><tr><td colspan="7" style="text-align:center;">Loading inventory...</td></tr></tbody>
+        </table>
+      </div>
+      <div class="panel-footer"><span data-i18n="inventory_footer_note">Inventory from your account</span><a href="#inventory" data-i18n="view_all_inventory">View all inventory →</a></div>
+    </section>
+
+    <section class="panel" id="orders">
+      <div class="panel-header">
+        <div><span class="section-label" data-i18n="order_management">ORDER MANAGEMENT</span><h2 data-i18n="customer_orders">Customer Orders</h2></div>
+        <button type="button" class="secondary-btn" id="refreshFarmerOrdersBtn" data-i18n="refresh_orders">Refresh Orders</button>
+      </div>
+      <div id="farmerOrdersList" class="farmer-orders-list"><p style="color:#7c887e;text-align:center;padding:18px;">Loading customer orders...</p></div>
+    </section>
+
+    <footer class="footer single-line-footer">
+      <span data-i18n="footer_copyright">© 2026 KrishiNet</span><span>•</span>
+      <span data-i18n="farmer_helpline">Farmer Helpline: 1800-180-1551</span><span>•</span>
+      <span data-i18n="buyer_helpline">Consumer Helpline: 1800-110-001</span><span>•</span>
+      <a href="#privacy-policy" class="footer-link" onclick="alert('KrishiNet Privacy Policy: Your personal and order details are protected and used only for platform services.'); return false;" data-i18n="privacy_policy">Privacy Policy</a><span>•</span>
+      <a href="#terms-of-use" class="footer-link" onclick="alert('KrishiNet Terms of Use: Farmers must list genuine produce details and buyers must provide valid delivery info.'); return false;" data-i18n="terms_of_use">Terms of Use</a>
+    </footer>
+  </main>
+</div>
+
+<div class="modal" id="productModal" aria-hidden="true">
+  <div class="modal-card">
+    <button class="modal-close" id="modalClose" type="button" aria-label="Close">×</button>
+    <span class="section-label">PRODUCT MANAGEMENT</span><h2>Add Farm Product</h2>
+    <form id="productForm">
+      <label>Product Name<input type="text" name="productName" placeholder="e.g. Organic Wheat" required></label>
+      <label>Quantity (Kg)<input type="number" name="quantity" placeholder="Enter quantity" min="1" required></label>
+      <label>Price per Kg<input type="number" name="price" placeholder="Enter price" min="1" required></label>
+      <label>Quality<select name="quality" required><option value="">Select quality</option><option value="Premium">Premium</option><option value="Grade A">Grade A</option><option value="Standard">Standard</option></select></label>
+      <label>Category (Choose or Type)<input type="text" name="category" id="productCategoryInput" list="categoryOptions" placeholder="e.g. Fruits, Vegetables, Grains" required></label>
+      <datalist id="categoryOptions"><option value="Fruits"></option><option value="Vegetables"></option><option value="Grains"></option><option value="Pulses"></option><option value="Spices"></option></datalist>
+      <label>Product Photo (Real Photo Upload)<input type="file" id="productImageInput" name="productImage" accept="image/*"><img id="productImagePreview" alt="Preview" class="product-image-preview"></label>
+      <button type="submit" class="primary-btn full-btn">Publish Product</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="editProductModal" aria-hidden="true">
+  <div class="modal-card">
+    <button class="modal-close" id="editModalClose" type="button" aria-label="Close">×</button>
+    <span class="section-label">PRODUCT MANAGEMENT</span><h2>Edit Farm Product</h2>
+    <form id="editProductForm">
+      <input type="hidden" id="editProductId">
+      <label>Product Name<input type="text" id="editProductName" name="editProductName" placeholder="e.g. Wheat" required></label>
+      <label>Quantity (Kg)<input type="number" id="editProductQuantity" name="editProductQuantity" min="1" required></label>
+      <label>Price per Kg<input type="number" id="editProductPrice" name="editProductPrice" min="1" required></label>
+      <label>Quality<select id="editProductQuality" name="editProductQuality" required><option value="">Select quality</option><option value="Premium">Premium</option><option value="Grade A">Grade A</option><option value="Standard">Standard</option></select></label>
+      <label>Category (Choose or Type)<input type="text" id="editProductCategory" name="editProductCategory" list="categoryOptions" placeholder="e.g. Fruits, Vegetables, Grains" required></label>
+      <label>Update Product Photo (Optional)<input type="file" id="editProductImageInput" name="editProductImage" accept="image/*"></label>
+      <button type="submit" class="primary-btn full-btn">Save Changes</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="profileModal" aria-hidden="true">
+  <div class="modal-card">
+    <button type="button" class="modal-close" id="profileModalClose" aria-label="Close">×</button>
+    <span class="section-label">FARMER PROFILE</span><h2>Profile &amp; Farm Address</h2>
+    <p id="farmerRatingBadge" class="rating-summary-badge">My Rating: ★ 0 / 5 (0)</p>
+    <p style="font-size:12.5px;color:#627266;margin-bottom:10px;" data-i18n="profile_incomplete_banner">Complete your profile address details to add products.</p>
+    <div class="profile-photo-row"><img id="profPhotoPreview" alt="Profile Photo" class="profile-photo-preview"><label style="flex:1;"><span data-i18n="profile_photo_label">Profile Photo</span><input type="file" id="profPhotoInput" accept="image/*" style="margin-top:4px;"></label></div>
+    <form id="profileForm" class="profile-form-grid">
+      <label><span data-i18n="full_name">Full Name</span><input type="text" id="profName" required></label>
+      <label><span data-i18n="email_address">Email Address</span><input type="email" id="profEmail" readonly></label>
+      <label><span data-i18n="mobile_number">Mobile Number</span><input type="tel" id="profPhone" maxlength="10" required></label>
+      <label><span data-i18n="gender_label">Gender</span><select id="profGender"><option value="">Select gender</option><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option></select></label>
+      <label class="full-span"><span data-i18n="address_label">Full Address / Village / Street</span><input type="text" id="profAddress" placeholder="Village / Plot / Street" required></label>
+      <label><span data-i18n="city_label">City / Village</span><input type="text" id="profCity" placeholder="City or Town" required></label>
+      <label><span data-i18n="district_label">District</span><input type="text" id="profDistrict" placeholder="District"></label>
+      <label><span data-i18n="state_label">State</span><input type="text" id="profState" placeholder="State" required></label>
+      <label><span data-i18n="pincode_label">Pincode</span><input type="text" id="profPincode" maxlength="6" placeholder="6-digit Pincode" required></label>
+      <label class="full-span"><span data-i18n="language_label">Language</span><select class="lang-select" id="profLangSelect"><option value="en">English</option><option value="hi">हिन्दी (Hindi)</option><option value="mr">मराठी (Marathi)</option><option value="pa">ਪੰਜਾਬੀ (Punjabi)</option></select></label>
+      <button type="submit" class="primary-btn full-btn full-span" data-i18n="save_profile_btn">Save Profile</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="profileRequiredModal" aria-hidden="true">
+  <div class="modal-card" style="max-width:420px;text-align:center;">
+    <button type="button" class="modal-close" id="profileRequiredClose" aria-label="Close">×</button>
+    <div style="font-size:36px;margin-bottom:8px;">⚠️</div><h2 data-i18n="profile_required_title">Complete Your Profile</h2>
+    <p data-i18n="profile_required_farmer_msg" style="font-size:14px;color:#526058;margin:10px 0 18px;">Please complete your profile and full address details before adding a product.</p>
+    <div style="display:flex;gap:10px;justify-content:center;"><button type="button" class="primary-btn" id="profileRequiredOpenBtn" data-i18n="open_profile_btn">Open Profile</button><button type="button" class="secondary-btn" id="profileRequiredCancelBtn" data-i18n="cancel_btn">Cancel</button></div>
+  </div>
+</div>
+
+<div class="modal" id="rateConsumerModal" aria-hidden="true">
+  <div class="modal-card" style="max-width:440px;">
+    <button type="button" class="modal-close" id="rateConsumerClose" aria-label="Close">×</button>
+    <span class="section-label">RATE CONSUMER</span><h2>Rate Buyer (Out of 5)</h2><p id="rateConsumerSubtitle" style="font-size:13px;color:#627266;margin-bottom:8px;"></p><input type="hidden" id="rateConsumerOrderId">
+    <div id="consumerStarsPicker" class="star-picker-row"><span data-star="1">☆</span><span data-star="2">☆</span><span data-star="3">☆</span><span data-star="4">☆</span><span data-star="5">☆</span></div>
+    <textarea id="rateConsumerFeedback" rows="3" placeholder="Feedback about buyer..." class="feedback-textarea"></textarea>
+    <button type="button" class="primary-btn full-btn" id="submitConsumerRatingBtn">Submit Rating</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="./i18n.js"></script><script src="./i18n-locales.js"></script><script src="./dashboard-common.js"></script><script src="./farmer-dashboard.js"></script><script src="./farmer-orders.js"></script>
+</body>
+</html>

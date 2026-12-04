@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KrishiNet | Checkout</title>
+  <link rel="stylesheet" href="./dashboard.css">
+  <link rel="stylesheet" href="./consumer-dashboard.css">
+</head>
+<body>
+  <div class="app-shell">
+    <main class="main-content checkout-main">
+      <header class="topbar">
+        <div class="page-heading">
+          <span class="eyebrow">KRISHINET CHECKOUT</span>
+          <h1>Complete Your Order</h1>
+        </div>
+      </header>
+
+      <section class="panel" style="margin-top:24px;">
+        <div class="panel-header">
+          <div>
+            <span class="section-label">ORDER SUMMARY</span>
+            <h2>Your Products</h2>
+          </div>
+        </div>
+
+        <div id="checkoutItems">
+          <div class="loading-state">
+            <h3>Loading cart...</h3>
+            <p>Please wait.</p>
+          </div>
+        </div>
+
+        <div class="checkout-total-bar">
+          <h2>
+            Total:
+            <span id="checkoutTotal">₹0</span>
+          </h2>
+        </div>
+
+        <div class="checkout-actions">
+          <button
+            type="button"
+            class="primary-btn"
+            id="placeOrderBtn">
+            Place Order →
+          </button>
+
+          <button
+            type="button"
+            class="secondary-btn"
+            id="backProductsBtn">
+            ← Back to Products
+          </button>
+        </div>
+      </section>
+
+      <footer class="footer single-line-footer">
+        <span>© 2026 KrishiNet</span>
+        <span>•</span>
+        <span>Farmer Helpline: 1800-180-1551</span>
+        <span>•</span>
+        <span>Consumer Helpline: 1800-110-001</span>
+        <span>•</span>
+        <a
+          href="#privacy-policy"
+          class="footer-link"
+          onclick="alert('KrishiNet Privacy Policy: Your personal and order details are protected and used only for platform services.'); return false;">
+          Privacy Policy
+        </a>
+        <span>•</span>
+        <a
+          href="#terms-of-use"
+          class="footer-link"
+          onclick="alert('KrishiNet Terms of Use: Farmers must list genuine produce details and buyers must provide valid delivery info.'); return false;">
+          Terms of Use
+        </a>
+      </footer>
+    </main>
+  </div>
+
+  <div class="modal" id="postOrderRateModal" aria-hidden="true">
+    <div class="modal-card" style="max-width:460px;">
+      <span class="section-label">ORDER PLACED SUCCESSFULLY</span>
+      <h2 style="margin:6px 0 8px;">Rate Your Order (Out of 5)</h2>
+      <p style="font-size:13px;color:#526058;margin-bottom:14px;">
+        Your order has been sent to the farmer for acceptance. Give a star rating and feedback!
+      </p>
+
+      <div id="checkoutStars" class="star-picker-row">
+        <span data-star="1">☆</span>
+        <span data-star="2">☆</span>
+        <span data-star="3">☆</span>
+        <span data-star="4">☆</span>
+        <span data-star="5">☆</span>
+      </div>
+
+      <textarea
+        id="checkoutFeedback"
+        rows="3"
+        placeholder="Write your feedback..."
+        class="feedback-textarea"
+      ></textarea>
+
+      <div class="checkout-actions">
+        <button
+          type="button"
+          class="primary-btn"
+          id="submitCheckoutRatingBtn">
+          Submit Rating &amp; Feedback
+        </button>
+        <button
+          type="button"
+          class="secondary-btn"
+          id="skipCheckoutRatingBtn">
+          Skip to My Orders
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./checkout.js"></script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+.inventory-panel { overflow: hidden; }
+.inventory-toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+.profile-warning-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: var(--warning-light);
+    border: 1px solid #f0d58c;
+    color: #7c520f;
+    padding: 12px 18px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.banner-complete-btn { padding: 8px 14px; font-size: 13px; }
+
+/* Inventory Table */
+.table-wrapper { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.data-table { width: 100%; min-width: 720px; border-collapse: collapse; }
+
+.data-table th {
+    background: #f8faf9;
+    color: #778279;
+    font-size: 11px;
+    text-align: left;
+    padding: 13px 18px;
+    white-space: nowrap;
+    font-weight: 700;
+}
+
+.data-table td {
+    padding: 15px 18px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.data-table tbody tr {
+    transition: 0.15s ease;
+}
+
+.data-table tbody tr:hover {
+    background: #fbfdfc;
+}
+
+.data-table td[colspan] {
+    color: #89938b;
+    padding: 32px 20px;
+}
+
+.data-table td[colspan] strong {
+    color: var(--text);
+    font-size: 14px;
+}
+
+.data-table td:last-child {
+    white-space: nowrap;
+}
+
+.inventory-thumb {
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+    object-fit: contain;
+    background: #f5f8f3;
+    vertical-align: middle;
+    margin-right: 8px;
+    border: 1px solid var(--border);
+}
+
+.product-image-preview {
+    display: none;
+    width: 100%;
+    max-height: 180px;
+    object-fit: contain;
+    background: #f5f8f3;
+    border-radius: 8px;
+    margin-top: 8px;
+}
+
+/* Category Grouping & Pills */
+.category-group-row td {
+    background: #eef5ec;
+    color: #1b5e3a;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 9px 14px;
+    border-top: 1px solid #d5e4d2;
+    border-bottom: 1px solid #d5e4d2;
+}
+
+.category-pill {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #eef5ec;
+    color: var(--green-dark);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status.available { background: #dcf1dc; color: #34743a; }
+.status.out-of-stock, .status.out-stock { background: var(--danger-light); color: var(--danger); }
+
+/* Table Action Buttons */
+.edit-product-btn,
+.delete-product-btn {
+    color: #fff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.edit-product-btn { background: var(--green); margin-right: 6px; }
+.edit-product-btn:hover { background: var(--green-dark); transform: translateY(-1px); }
+.delete-product-btn { background: #dc3545; }
+.delete-product-btn:hover { background: #b02a37; transform: translateY(-1px); }
+
+/* Customer Orders Section */
+.farmer-orders-list { display: grid; gap: 14px; padding: 20px; }
+
+.farmer-order-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.farmer-order-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.farmer-order-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+.order-status-pill {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--green-light);
+    color: var(--green);
+}
+
+.order-status-pill.pending { background: var(--warning-light); color: var(--warning); }
+.order-status-pill.rejected { background: var(--danger-light); color: var(--danger); }
+
+.danger-btn {
+    background: var(--danger-light);
+    color: var(--danger);
+    border: 1px solid #f5c2c0;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.danger-btn:hover { background: #fbd5d5; }
+.rating-summary-badge { font-size: 13px; color: var(--green); font-weight: 700; margin-bottom: 6px; }
+
+/* Responsive */
+@media (max-width: 800px) {
+    .data-table { min-width: 650px; }
+
+    .edit-product-btn,
+    .delete-product-btn {
+        padding: 7px 10px;
+        font-size: 12px;
+    }
+}
